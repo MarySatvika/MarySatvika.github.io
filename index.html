@@ -1,0 +1,1200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Mekala Mary Satvika - Computer Science undergraduate and aspiring Full Stack Developer.">
+
+  <title>Mekala Mary Satvika | Portfolio</title>
+
+  <style>
+    /* GENERAL STYLING */
+    :root {
+      --background: #f8faff;
+      --white: #ffffff;
+      --primary: #647eea;
+      --primary-light: #edf0ff;
+      --secondary: #8c78d8;
+      --text: #24304a;
+      --muted: #68758d;
+      --border: #e6eaf3;
+      --shadow: 0 8px 30px rgba(70, 90, 140, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--primary-light);
+      border: none;
+      padding: 9px 13px;
+      border-radius: 8px;
+      color: var(--primary);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 70px;
+      padding-bottom: 70px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: #e9edff;
+      filter: blur(2px);
+      right: -120px;
+      top: 100px;
+      z-index: -1;
+    }
+
+    .eyebrow {
+      color: var(--secondary);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      line-height: 1.15;
+      margin: 20px 0;
+      max-width: 850px;
+    }
+
+    h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      max-width: 690px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: var(--primary);
+      color: white;
+      border-radius: 9px;
+      font-weight: 700;
+      transition: 0.25s;
+      border: 1px solid var(--primary);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: #506bd7;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      color: white;
+    }
+
+    /* COMMON SECTIONS */
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .section-title span {
+      color: var(--primary);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 35px;
+    }
+
+    /* CARDS */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 27px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #cbd4ff;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+    }
+
+    .card ul {
+      padding-left: 20px;
+    }
+
+    /* ABOUT */
+
+    .about-highlight {
+      background: linear-gradient(120deg, #edf1ff, #f5efff);
+      padding: 28px;
+      border-radius: 15px;
+      margin-bottom: 22px;
+      color: var(--text);
+    }
+
+    .about-highlight p {
+      color: var(--muted);
+    }
+
+    /* SKILLS */
+
+    .skill-group {
+      margin-bottom: 25px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group h3 {
+      margin-bottom: 13px;
+      color: var(--text);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 8px 15px;
+      background: var(--primary-light);
+      color: #5064bd;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+
+/* PROJECT FORM STYLING */
+
+#projectForm label {
+  display: block;
+  font-weight: 600;
+  color: #24304a;
+  margin-bottom: 6px;
+}
+
+#projectForm input,
+#projectForm textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce2f0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #24304a;
+  background: #fbfcff;
+  outline: none;
+}
+
+#projectForm input:focus,
+#projectForm textarea:focus {
+  border-color: #647eea;
+  box-shadow: 0 0 0 3px rgba(100,126,234,0.12);
+}
+
+#projectForm textarea {
+  resize: vertical;
+}
+
+.coming-soon {
+  background: linear-gradient(135deg, #ffffff, #f1f3ff);
+}
+
+#projectForm .btn {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  margin-right: 8px;
+}
+
+
+    /* EXPERIENCE */
+
+    .date {
+      font-size: 13px;
+      color: var(--secondary);
+      font-weight: 700;
+      margin-bottom: 13px;
+    }
+
+    /* CERTIFICATIONS */
+
+    .cert-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .cert-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--muted);
+    }
+
+    .cert-icon {
+      color: var(--primary);
+      font-size: 18px;
+    }
+
+    /* CONTACT */
+
+    .contact-box {
+      text-align: center;
+      background: linear-gradient(135deg, #edf1ff, #f4efff);
+      border: 1px solid #e3e6fa;
+      border-radius: 20px;
+      padding: 55px 20px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin: 12px auto 25px;
+      max-width: 600px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .contact-links a {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .contact-links a:hover {
+      color: var(--secondary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      background: white;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    /* MOBILE RESPONSIVENESS */
+
+    @media(max-width: 750px) {
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 22px 5%;
+        flex-direction: column;
+        gap: 18px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 520px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .section-title {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header>
+    <nav class="container">
+
+      <a href="#home" class="logo">Satvika.</a>
+
+      <button class="menu-btn" id="menuBtn"
+        aria-label="Toggle navigation">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+
+    <section class="hero container" id="home">
+
+      <div class="eyebrow">Computer Science Undergraduate | 2027</div>
+
+      <h1>
+        Hello, I'm <span>Mekala Mary Satvika</span>
+      </h1>
+
+      <p>
+        I am a Computer Science undergraduate interested in software
+        development, web technologies, and building useful digital
+        solutions. I enjoy learning new technologies and solving
+        practical problems through technology.
+      </p>
+
+      <div class="buttons">
+        <a href="#projects" class="btn">View My Projects</a>
+        <a href="#contact" class="btn btn-outline">Let's Connect</a>
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+      <div class="container">
+
+        <h2 class="section-title">About <span>Me</span></h2>
+
+        <p class="section-intro">
+          Get to know my background, education, and interests.
+        </p>
+
+        <div class="about-highlight">
+          <p>
+            I am an enthusiastic Computer Science and Engineering
+            student who enjoys exploring technology and developing
+            practical problem-solving skills. I am eager to gain
+            industry experience, learn from experienced developers,
+            and contribute to meaningful projects.
+          </p>
+        </div>
+
+        <div class="grid">
+
+          <div class="card">
+            <h3>Education</h3>
+            <p><strong>B.Tech – Computer Science and Engineering</strong></p>
+            <p>Vignan's Foundation for Science, Technology and Research</p>
+            <p>2023 – 2027</p>
+            <p>CGPA: 7.69</p>
+          </div>
+
+          <div class="card">
+            <h3>Career Objective</h3>
+            <p>
+              To grow as a technology professional by applying my
+              programming fundamentals, analytical abilities, and
+              willingness to learn in real-world development projects.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+      <div class="container">
+
+        <h2 class="section-title">Technical <span>Skills</span></h2>
+
+        <p class="section-intro">
+          Technologies and skills I have learned through my academic
+          journey and practical exposure.
+        </p>
+
+        <div class="card">
+
+          <div class="skill-group">
+            <h3>Programming & Web Technologies</h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">SQL</span>
+              <span class="tag">HTML</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Data & Technology</h3>
+            <div class="tags">
+              <span class="tag">Data Analysis</span>
+              <span class="tag">Data Cleaning</span>
+              <span class="tag">Data Preprocessing</span>
+              <span class="tag">Data Visualization</span>
+              <span class="tag">AWS Fundamentals</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Enterprise Technology</h3>
+            <div class="tags">
+              <span class="tag">SAP S/4HANA</span>
+              <span class="tag">SAP MM</span>
+              <span class="tag">ERP Concepts</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Professional Skills</h3>
+            <div class="tags">
+              <span class="tag">Problem Solving</span>
+              <span class="tag">Communication</span>
+              <span class="tag">Teamwork</span>
+              <span class="tag">Adaptability</span>
+              <span class="tag">Time Management</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+<!-- PROJECTS SECTION -->
+
+<section id="projects">
+  <div class="container">
+
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <p class="section-intro">
+      Explore my projects, practical work, and development journey.
+    </p>
+
+    <div class="grid" id="projectGrid">
+
+      <!-- COMPLETED PROJECT: SPENDR -->
+
+      <div class="card project-card">
+
+        <div class="project-type">Completed Project</div>
+
+        <h3>Spendr – Expense Tracking Application</h3>
+
+        <p>
+          A web-based expense tracking application designed to help
+          users manage transactions, categorize expenses, monitor
+          budgets, and understand their spending habits.
+        </p>
+
+        <br>
+
+        <ul>
+          <li>Expense categorization</li>
+          <li>Budget monitoring</li>
+          <li>Transaction management</li>
+          <li>Spending analysis</li>
+        </ul>
+
+        <br>
+
+        <a
+          href="https://spendr-frontend.onrender.com/"
+          target="_blank"
+          rel="noopener"
+          class="btn"
+        >
+          View Live Project ↗
+        </a>
+
+      </div>
+
+      <!-- FUTURE PROJECT PLACEHOLDER -->
+
+      <div class="card project-card coming-soon">
+
+        <div class="project-type">Upcoming Project</div>
+
+        <h3>More Projects Coming Soon!</h3>
+
+        <p>
+          I am currently learning and working towards building
+          more practical projects. I'll add them here as I complete them.
+        </p>
+
+        <br>
+
+        <button
+          type="button"
+          class="btn"
+          onclick="showProjectForm()"
+        >
+          + Add Project
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- ADD PROJECT FORM -->
+
+    <div class="card" id="projectForm" style="display:none; margin-top:30px;">
+
+      <h3>Add a New Project</h3>
+
+      <p>
+        Fill in these details after completing your project.
+        Fields marked * are required.
+      </p>
+
+      <br>
+
+      <form id="newProjectForm">
+
+        <label for="projectName">Project Name *</label>
+        <input
+          type="text"
+          id="projectName"
+          placeholder="Example: Student Management System"
+          required
+        >
+
+        <br><br>
+
+        <label for="projectCategory">Project Category *</label>
+        <input
+          type="text"
+          id="projectCategory"
+          placeholder="Example: Full Stack Development"
+          required
+        >
+
+        <br><br>
+
+        <label for="projectDescription">Project Description *</label>
+        <textarea
+          id="projectDescription"
+          rows="4"
+          placeholder="Explain what your project does..."
+          required
+        ></textarea>
+
+        <br><br>
+
+        <label for="projectTech">Technologies Used *</label>
+        <input
+          type="text"
+          id="projectTech"
+          placeholder="Example: HTML, CSS, JavaScript, Python"
+          required
+        >
+
+        <br><br>
+
+        <label for="projectLive">Live Project URL (Optional)</label>
+        <input
+          type="url"
+          id="projectLive"
+          placeholder="https://your-project-link.com"
+        >
+
+        <br><br>
+
+        <label for="projectGithub">GitHub Repository URL (Optional)</label>
+        <input
+          type="url"
+          id="projectGithub"
+          placeholder="https://github.com/username/repository"
+        >
+
+        <br><br>
+
+        <button type="submit" class="btn">
+          Add Project
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          onclick="hideProjectForm()"
+        >
+          Cancel
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- EXPERIENCE -->
+
+    <section id="experience">
+      <div class="container">
+
+        <h2 class="section-title">Experience & <span>Leadership</span></h2>
+
+        <p class="section-intro">
+          My internship exposure and teamwork experience.
+        </p>
+
+        <div class="grid">
+
+          <div class="card">
+            <h3>Data Science Intern – Corizo</h3>
+
+            <div class="date">June 2025 – August 2025</div>
+
+            <ul>
+              <li>Performed data cleaning and preprocessing using Python.</li>
+              <li>Analyzed datasets to identify trends and patterns.</li>
+              <li>Prepared basic data visualizations and reports.</li>
+              <li>Applied analytical and problem-solving skills.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Coordinator – LudusForge Hackathon</h3>
+
+            <div class="date">Leadership & Event Coordination</div>
+
+            <ul>
+              <li>Coordinated more than 100 participants.</li>
+              <li>Supported event execution and communication.</li>
+              <li>Collaborated with teams during event activities.</li>
+              <li>Developed organizational and teamwork skills.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+
+    <section id="certifications">
+      <div class="container">
+
+        <h2 class="section-title">My <span>Certifications</span></h2>
+
+        <p class="section-intro">
+          Certifications and learning achievements.
+        </p>
+
+        <div class="card cert-list">
+
+          <div class="cert-item">
+            <span class="cert-icon">✦</span>
+            <span>SAP Certified Associate – SAP S/4HANA Cloud Private Edition, Sourcing and Procurement</span>
+          </div>
+
+          <div class="cert-item">
+            <span class="cert-icon">✦</span>
+            <span>AWS Cloud Practitioner Essentials</span>
+          </div>
+
+          <div class="cert-item">
+            <span class="cert-icon">✦</span>
+            <span>Cisco Junior Cybersecurity Analyst Career Path</span>
+          </div>
+
+          <div class="cert-item">
+            <span class="cert-icon">✦</span>
+            <span>Cisco Introduction to Cybersecurity</span>
+          </div>
+
+          <div class="cert-item">
+            <span class="cert-icon">✦</span>
+            <span>Cisco Network Technician Career Path</span>
+          </div>
+
+          <div class="cert-item">
+            <span class="cert-icon">✦</span>
+            <span>Corizo Data Science Internship Certificate</span>
+          </div>
+
+          <div class="cert-item">
+            <span class="cert-icon">✦</span>
+            <span>NPTEL – Management Information Systems</span>
+          </div>
+
+          <div class="cert-item">
+            <span class="cert-icon">✦</span>
+            <span>NPTEL – Public Speaking</span>
+          </div>
+
+          <br>
+
+          <a class="btn btn-outline"
+             href="https://www.credly.com/badges/e7bdd0c4-7467-4c15-a551-681beb9e23b9"
+             target="_blank" rel="noopener">
+            Verify SAP Certification
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+      <div class="container">
+
+        <div class="contact-box">
+
+          <h2 class="section-title">Let's <span>Connect!</span></h2>
+
+          <p>
+            I am open to internship opportunities, collaboration,
+            learning experiences, and exciting technology projects.
+            Feel free to reach out!
+          </p>
+
+          <div class="contact-links">
+
+            <a href="mailto:satvika2812@gmail.com">
+              ✉ Email
+            </a>
+
+            <a href="https://www.linkedin.com/in/marysatvika/"
+               target="_blank" rel="noopener">
+              LinkedIn
+            </a>
+
+            <a href="https://github.com/MarySatvika"
+               target="_blank" rel="noopener">
+              GitHub
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © <span id="year"></span> Mekala Mary Satvika.
+    All rights reserved.
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    
+// ==========================================
+// 1. MOBILE NAVIGATION
+// ==========================================
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+if (menuBtn && navLinks) {
+  menuBtn.addEventListener("click", function () {
+    navLinks.classList.toggle("show");
+  });
+
+  // Close menu after clicking a navigation link
+  document.querySelectorAll(".nav-links a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navLinks.classList.remove("show");
+    });
+  });
+}
+
+
+// ==========================================
+// 2. AUTOMATIC COPYRIGHT YEAR
+// ==========================================
+
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+
+// ==========================================
+// 3. SHOW ADD PROJECT FORM
+// ==========================================
+
+function showProjectForm() {
+  const form = document.getElementById("projectForm");
+
+  if (form) {
+    form.style.display = "block";
+
+    form.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+}
+
+
+// ==========================================
+// 4. HIDE ADD PROJECT FORM
+// ==========================================
+
+function hideProjectForm() {
+  const form = document.getElementById("projectForm");
+
+  if (form) {
+    form.style.display = "none";
+  }
+}
+
+
+// ==========================================
+// 5. VALIDATE PROJECT URL
+// ==========================================
+
+function validateProjectUrl(value) {
+  if (!value.trim()) {
+    return "";
+  }
+
+  try {
+    const url = new URL(value);
+
+    if (url.protocol === "http:" || url.protocol === "https:") {
+      return url.href;
+    }
+
+    return null;
+
+  } catch (error) {
+    return null;
+  }
+}
+
+
+// ==========================================
+// 6. ADD NEW PROJECT
+// ==========================================
+
+const projectForm = document.getElementById("newProjectForm");
+
+if (projectForm) {
+
+  projectForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    // Get form values
+    const name = document.getElementById("projectName").value.trim();
+
+    const category = document.getElementById("projectCategory").value.trim();
+
+    const description = document.getElementById("projectDescription").value.trim();
+
+    const technologies = document.getElementById("projectTech").value.trim();
+
+    const live = document.getElementById("projectLive").value.trim();
+
+    const github = document.getElementById("projectGithub").value.trim();
+
+
+    // Check required fields
+    if (!name || !category || !description || !technologies) {
+
+      alert("Please fill in all required fields.");
+
+      return;
+    }
+
+
+    // Validate optional links
+    const liveUrl = validateProjectUrl(live);
+
+    const githubUrl = validateProjectUrl(github);
+
+    if (liveUrl === null || githubUrl === null) {
+
+      alert("Please enter valid website URLs starting with https:// or http://");
+
+      return;
+    }
+
+
+    // Create project card
+    const card = document.createElement("div");
+
+    card.className = "card project-card";
+
+
+    // Project category
+    const type = document.createElement("div");
+
+    type.className = "project-type";
+
+    type.textContent = category;
+
+
+    // Project name
+    const heading = document.createElement("h3");
+
+    heading.textContent = name;
+
+
+    // Project description
+    const details = document.createElement("p");
+
+    details.textContent = description;
+
+
+    // Technologies used
+    const tech = document.createElement("p");
+
+    tech.style.marginTop = "15px";
+
+    const techLabel = document.createElement("strong");
+
+    techLabel.textContent = "Technologies: ";
+
+    tech.appendChild(techLabel);
+
+    tech.appendChild(document.createTextNode(technologies));
+
+
+    // Add content to card
+    card.appendChild(type);
+
+    card.appendChild(heading);
+
+    card.appendChild(details);
+
+    card.appendChild(tech);
+
+
+    // Live project link
+    if (liveUrl) {
+
+      const liveLink = document.createElement("a");
+
+      liveLink.href = liveUrl;
+
+      liveLink.target = "_blank";
+
+      liveLink.rel = "noopener noreferrer";
+
+      liveLink.className = "btn";
+
+      liveLink.style.display = "inline-block";
+
+      liveLink.style.marginTop = "20px";
+
+      liveLink.textContent = "View Live Project ↗";
+
+      card.appendChild(liveLink);
+    }
+
+
+    // GitHub repository link
+    if (githubUrl) {
+
+      const githubLink = document.createElement("a");
+
+      githubLink.href = githubUrl;
+
+      githubLink.target = "_blank";
+
+      githubLink.rel = "noopener noreferrer";
+
+      githubLink.className = "btn btn-outline";
+
+      githubLink.style.display = "inline-block";
+
+      githubLink.style.marginTop = "20px";
+
+      githubLink.style.marginLeft = "8px";
+
+      githubLink.textContent = "GitHub Repository ↗";
+
+      card.appendChild(githubLink);
+    }
+
+
+    // Add card to project section
+    const projectGrid = document.getElementById("projectGrid");
+
+    if (!projectGrid) {
+
+      alert("Project section was not found.");
+
+      return;
+    }
+
+    projectGrid.appendChild(card);
+
+
+    // Reset form
+    projectForm.reset();
+
+
+    // Hide form
+    hideProjectForm();
+
+
+    // Success message
+    alert("Your project has been added successfully!");
+
+    // Scroll to newly added project
+    card.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  });
+
+}
+
+  </script>
+
+</body>
+</html>
